@@ -32,9 +32,3 @@ Este projeto foi construído para consolidar conceitos fundamentais de lógica d
 ### Pré-requisitos
 - **JDK (Java Development Kit)** instalado (versão 11 ou superior recomendada).
 - Uma IDE (IntelliJ IDEA, Eclipse, VS Code) ou o terminal do seu sistema operacional.
-
-### Passo a passo
-
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/seu-usuario/nome-do-repositorio.git](https://github.com/seu-usuario/nome-do-repositorio.git)
