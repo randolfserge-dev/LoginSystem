@@ -11,8 +11,14 @@ public class LoginSystem {
         System.out.println("        |C A D A S T R E - S E|");
         System.out.println("        -----------------------");
 
+        //FLUXO DE CADASTRO DO USUARIO//
+
+        String[] emailsSignIn = new String[1];
         String[] userSignIn = new String[1];
         String[] passwordSignIn = new String[1];
+
+        System.out.print("Digite seu email: ");
+        emailsSignIn[0] = scanner.nextLine();
 
         System.out.print("Crie um usuario: ");
         userSignIn[0] = scanner.nextLine();
@@ -26,19 +32,21 @@ public class LoginSystem {
         System.out.println("           |FAÇA SEU LOGIN|");
         System.out.println("           ----------------");
 
+        //FLUXO DE LOGIN DO USUARIO//
+
         int maxAttemps = 3;
         int attemps = 0;
         boolean login = false;
 
         while (attemps < maxAttemps) {
 
-            System.out.print("Usuario: ");
+            System.out.print("Email ou usuario: ");
             String user = scanner.nextLine();
 
             System.out.print("Senha: ");
             String password = scanner.nextLine();
 
-            if (user.equals(userSignIn[0]) && password.equals(passwordSignIn[0])) {
+            if (user.equals(userSignIn[0]) || user.equals(emailsSignIn[0]) && password.equals(passwordSignIn[0])) {
                 System.out.println("SEJA MUITO BEMVINDO " + userSignIn[0]);
                 login = true;
                 break;
