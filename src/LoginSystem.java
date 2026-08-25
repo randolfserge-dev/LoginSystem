@@ -1,8 +1,10 @@
 import java.util.Scanner;
 public class LoginSystem {
-    public static void main(String[] args) {
+    public static void  main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
+        UserDAO userDAO = new UserDAO();
+
         System.out.println("----------------------------------------");
         System.out.println("----------SEJA MUITO BEMVINDO!!---------");
         System.out.println("----------------------------------------");
@@ -13,20 +15,23 @@ public class LoginSystem {
 
         //FLUXO DE CADASTRO DO USUARIO//
 
-        String[] emailsSignIn = new String[1];
-        String[] userSignIn = new String[1];
-        String[] passwordSignIn = new String[1];
-
         System.out.print("Digite seu email: ");
-        emailsSignIn[0] = scanner.nextLine();
+        String email = scanner.nextLine();
 
         System.out.print("Crie um usuario: ");
-        userSignIn[0] = scanner.nextLine();
+        String usuario = scanner.nextLine();
 
         System.out.print("Crie uma senha: ");
-        passwordSignIn[0] = scanner.nextLine();
+        String senha = scanner.nextLine();
 
-        System.out.println("CADASTRO FEITO COM SUCESSO!!");
+        boolean registered = userDAO.userRegister(email, usuario, senha);
+
+        if (registered) {
+            System.out.println("CADASTRO FEITO COM SUCESSO!!");
+
+        }else {
+            System.out.println("FALHA AO REALIZAR O CADASTRO");
+        }
 
         System.out.println("           ----------------");
         System.out.println("           |FAÇA SEU LOGIN|");
@@ -46,8 +51,10 @@ public class LoginSystem {
             System.out.print("Senha: ");
             String password = scanner.nextLine();
 
-            if (user.equals(userSignIn[0]) || user.equals(emailsSignIn[0]) && password.equals(passwordSignIn[0])) {
-                System.out.println("SEJA MUITO BEMVINDO " + userSignIn[0]);
+            String userLogin = userDAO.autenticarUsuario(user, password);
+
+            if (userLogin != null) {
+                System.out.println("SEJA MUITO BEMVINDO " + userLogin);
                 login = true;
                 break;
 
